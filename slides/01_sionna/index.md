@@ -611,64 +611,61 @@ Docker, CUDA 드라이버, conda 다 몰라도 됩니다. make 세 번이면 끝
 
 ---
 
-# 지금 화면 — Home 페이지
+# Home
 
-> 📷 캡쳐 자리 — Streamlit Home.py · 사이드바 5개 페이지 + 메인 강의 개요
+🔗 **[http://localhost:8501/](http://localhost:8501/)**
 
-```mermaid {scale: 0.7}
-graph LR
-  Home[Home<br/>지금 여기]
-  Home --> P1[1_Link_Level]
-  Home --> P2[2_Visualization]
-  Home --> P3[3_Ray_Tracing]
-  Home --> P4[4_Blender_Gallery]
-  Home --> P5[5_Beyond]
-  style Home fill:#ffe4b5
-```
-
-각 페이지가 한 세션에 대응. 세션 1은 Home에 머무름.
+- 사이드바에 5개 페이지 — 한 세션에 한 페이지
+- 다음 슬라이드부터 각 페이지를 짧게 둘러봅니다.
 
 <!--
 지금 화면이 Home 페이지. 사이드바에 다섯 개 페이지가 있고, 각 페이지가 한 세션에 대응합니다.
-세션 1은 오버뷰니까 Home에 머무르되, 다음 슬라이드에서 각 페이지가 어떻게 생겼는지 살짝 보여드릴게요.
+
+세션 1은 오버뷰니까 Home에 머무르되, 다음 슬라이드부터 각 페이지가 어떻게 생겼는지 살짝 보여드릴게요.
 -->
 
 ---
 
-# Page Teaser — 세션 2 (Link Level)
+# 세션 2 · Link Level
 
-> 📷 캡쳐 자리 — `1_Link_Level` · Constellation @ 8 dB AWGN, BER vs Eb/N0, 사이드바 슬라이더 (QPSK/Modulation, AWGN/Rayleigh, Eb/N0)
+🔗 **[http://localhost:8501/Link_Level](http://localhost:8501/Link_Level)**
 
-사이드바에서 변조·채널·Eb/N0를 바꾸면 **실시간으로** constellation과 BER 곡선이 갱신.
+- 사이드바에서 변조·채널·Eb/N0를 바꾸면 **실시간으로** constellation과 BER 곡선이 갱신
 
 <!--
-세션 2에서 사용할 페이지. 사이드바에서 modulation, channel, Eb/N0를 슬라이더로 바꾸면 — 오른쪽 constellation과 BER 곡선이 실시간으로 갱신됩니다.
+세션 2에서 사용할 페이지. 사이드바에서 modulation, channel, Eb/N0를 슬라이더로 바꾸면 — 
+오른쪽 constellation과 BER 곡선이 실시간으로 갱신됩니다.
+
 변조 방식별, 채널별 차이를 눈으로 비교할 수 있어요. 자세한 건 다음 세션에서.
 -->
 
 ---
 
-# Page Teaser — 세션 3 (Visualization)
+# 세션 3 · Visualization
 
-> 📷 캡쳐 자리 — `2_Visualization` · Eye Diagram / Channel Frequency Response / Publication Style 탭, Raised-cosine BPSK eye
+🔗 **[http://localhost:8501/Visualization](http://localhost:8501/Visualization)**
 
-Eye diagram · 채널 주파수 응답 · **논문/발표용 그림**까지.
+- Eye diagram · 채널 주파수 응답 · **논문/발표용 그림**까지
 
 <!--
 세션 3은 시각화. Eye diagram, 채널 주파수 응답, 그리고 논문/발표용 publication-style 그림까지.
-SNR을 떨어뜨리면 눈이 닫히는 게 화면에서 그대로 보입니다. 본인 발표 자료의 그림 퀄리티를 한 단계 올리는 팁들을 담았어요.
+
+SNR을 떨어뜨리면 눈이 닫히는 게 화면에서 그대로 보입니다. 
+본인 발표 자료의 그림 퀄리티를 한 단계 올리는 팁들을 담았어요.
 -->
 
 ---
 
-# Page Teaser — 세션 4 (Ray Tracing)
+# 세션 4 · Ray Tracing
 
-> 📷 캡쳐 자리 — `3_Ray_Tracing` · Sionna RT, 3D Paths / Coverage Map / CIR / Animation 탭, Materials 색상, simple street scene
+🔗 **[http://localhost:8501/Ray_Tracing](http://localhost:8501/Ray_Tracing)**
 
-3D scene + Tx/Rx → 반사·회절 경로, coverage map, CIR이 한 화면에.
+- 3D scene + Tx/Rx → 반사·회절 경로, coverage map, CIR이 한 화면에
 
 <!--
-세션 4부터 Day 2. 3D 도시 scene에 송수신기를 놓으면 — 반사/회절 경로, coverage map, CIR이 다 시각화됩니다.
+세션 4부터 Day 2. 3D 도시 scene에 송수신기를 놓으면 — 
+반사/회절 경로, coverage map, CIR이 다 시각화됩니다.
+
 Materials (brick, concrete, glass...) 바꾸면 경로 손실이 어떻게 달라지는지도 직접 보여드릴게요.
 -->
 
