@@ -357,7 +357,7 @@ graph TB
 
 🔗 **[http://localhost:8501/Link_Level](http://localhost:8501/Link_Level)**
 
-- 사이드바: QPSK · AWGN · Eb/N0 = 8 dB
+- 선택: QPSK · AWGN · Eb/N0 = 8 dB
 - 우측: constellation 4점이 깨끗하게 보임
 - 페이지 하단 **"코드 보기"** 펼치기 → 위 코드와 동일
 
@@ -426,6 +426,8 @@ hideInToc: false
 | 16-QAM | 4 | 16 | × 2 |
 | 64-QAM | 6 | 64 | × 3 |
 
+<br>
+
 ```mermaid
 graph LR
   Q[QPSK<br/>4점] --> M[16QAM<br/>16점] --> H[64QAM<br/>64점]
@@ -460,6 +462,8 @@ graph LR
   style QAM64_8 fill:#ffd4d4
 ```
 
+<br>
+
 - **QPSK** — 한 칸이 평면의 1/4. 잡음이 와도 못 넘어옴
 - **64-QAM** — 한 칸이 평면의 1/64. 잡음 조금만 와도 옆 칸 침범
 
@@ -474,7 +478,9 @@ graph LR
 
 ## 라이브 — Modulation 슬라이더
 
-🔗 **[Link_Level](http://localhost:8501/Link_Level)** · 사이드바 Modulation 셀렉터
+🔗 **[Link_Level](http://localhost:8501/Link_Level)** - Modulation 셀렉터
+
+🔗 **[Step_by_Step](http://localhost:8501/Step_by_Step)**
 
 체크포인트:
 
@@ -483,7 +489,7 @@ graph LR
 - **64-QAM · 8 dB** → 64점, 군집이 서로 침범
 
 <!--
-사이드바에서 변조를 QPSK → 16-QAM → 64-QAM 으로 바꿔봅니다. Eb/N0는 8 dB로 고정.
+선택에서 변조를 QPSK → 16-QAM → 64-QAM 으로 바꿔봅니다. Eb/N0는 8 dB로 고정.
 
 QPSK는 4개의 깨끗한 점, 16-QAM도 아직 분리 가능, 64-QAM에선 점들이 서로 밀집해서 노이즈 안에 묻히기 시작해요.
 -->
@@ -524,33 +530,44 @@ graph LR
   R --> O[로그 스케일<br/>왼쪽이 좋음]
 ```
 
-- 굵은 선 = 현재 사이드바 선택
+- 굵은 선 = 현재 선택 옵션
 - 수직 점선 = 현재 슬라이더 위치
 
 <!--
-사이드바의 sweep 버튼을 누르면 — 3 변조 × 2 채널 = 6개 BER 곡선이 한 번에 나옵니다.
+sweep 버튼을 누르면 — 3 변조 × 2 채널 = 6개 BER 곡선이 한 번에 나옵니다.
 
 한 번 누르면 캐시되니까 두 번째부터는 즉시.
 -->
 
 
 ---
+layout: cols
+---
 
 ## AWGN 곡선 해석
 
-```mermaid
+::left::
+
+```mermaid {scale: 0.85}
 graph LR
-  Q[QPSK<br/>왼쪽 끝] --> M[16QAM<br/>~3 dB 오른쪽] --> H[64QAM<br/>~5 dB 오른쪽]
+  Q[QPSK<br/>왼쪽 끝] --> M[16QAM<br/>~3 dB 오른쪽] --> H[64QAM<br/>~4 dB 오른쪽]
   style Q fill:#d4f4dd
   style H fill:#ffd4d4
 ```
 
+<br>
+
+- 비교 대상 — **AWGN uncoded 실선 3개** (LDPC·Rayleigh 곡선은 무시)
 - 같은 BER 10⁻³ 달성에:
   - QPSK ≈ 7 dB
   - 16-QAM ≈ 10 dB
   - 64-QAM ≈ 14 dB
 
 → **고차 변조는 효율 ↑, 에너지 ↑**
+
+::right::
+
+![AWGN BER curves — 3 modulations × 2 channels × 2 coding](./img/awgn_curve.png)
 
 <!--
 AWGN 실선 곡선만 봤을 때 — QPSK가 가장 왼쪽 (= 같은 BER을 더 낮은 SNR에서 달성).
