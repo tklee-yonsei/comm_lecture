@@ -1,7 +1,7 @@
 ---
 theme: codecompose
 layout: cover
-coverAuthor: 이태규
+coverAuthor: 이태규 연구원
 coverDate: "2026-05-13"
 version: 1
 hideInToc: true

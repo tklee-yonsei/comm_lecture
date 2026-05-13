@@ -1,7 +1,7 @@
 ---
 theme: codecompose
 layout: cover
-coverAuthor: 이태규
+coverAuthor: 이태규 연구원
 coverDate: "2026-05-13"
 version: 1
 hideInToc: true
@@ -25,8 +25,6 @@ mdc: true
 
 # 세션 1. Sionna 입문과 전체 그림
 
-Day 1 — Sionna 사용법과 결과 보기 (1/3) · 60분
-
 ---
 layout: table-of-contents
 hideInToc: true
@@ -43,7 +41,7 @@ hideInToc: true
 통신 수업에서 BER, constellation, channel model 같은 개념을 배웠을 거예요.
 
 그게 실제로 GPU 위에서 어떻게 굴러가는지,
-그리고 거기서 어디까지 더 갈 수 있는지를 6시간에 걸쳐 보여드릴 겁니다.
+그리고 거기서 어디까지 더 갈 수 있는지를 보여드릴 겁니다.
 -->
 
 ---
@@ -117,7 +115,9 @@ graph TB
 무료 · 코드 공개 · SDR 연동
 
 <!--
-2000년대 이후 오픈소스가 쏟아져 나옵니다. 무료, 코드 공개, USRP 같은 실제 SDR과 연결도 가능.
+2000년대 이후 오픈소스가 쏟아져 나옵니다. 
+
+무료, 코드 공개, USRP 같은 실제 SDR과 연결도 가능.
 
 단점은 레이어가 너무 위쪽이에요. ns-3는 MAC 이상, OAI는 풀스택. 
 
@@ -139,7 +139,9 @@ graph LR
 2020년대 새 패러다임. Python · GPU · **미분 가능**
 
 <!--
-2020년대에 등장한 새로운 패러다임. Python 기반, GPU 기반, 그리고 결정적으로 미분 가능.
+2020년대에 등장한 새로운 패러다임. 
+
+Python 기반, GPU 기반, 그리고 결정적으로 미분 가능.
 
 대표주자가 Sionna고, 오늘 우리가 다룰 도구입니다.
 -->
@@ -164,7 +166,8 @@ graph LR
 <!--
 "미분 가능"이라는 말이 좀 추상적인데, 쉽게 말하면 시뮬레이션 자체가 거대한 신경망이 됩니다.
 
-안테나 방향이나 재료 속성 같은 물리 파라미터를 gradient descent로 최적화할 수 있다는 뜻이에요. 
+안테나 방향이나 재료 속성 같은 물리 파라미터를 
+gradient descent로 최적화할 수 있다는 뜻이에요. 
 
 이게 이전 세대 시뮬레이터에선 불가능했던 부분입니다.
 -->
@@ -200,9 +203,44 @@ mindmap
 - 공통점 — **공간적으로 일관된 채널 모델**과 **빠른 반복**
 
 <!--
-6G가 풀어야 하는 문제들. 다 공통점이 있어요 — 공간적으로 일관된 채널 모델과 빠른 반복이 필요하다는 점.
+6G가 풀어야 하는 문제들. 다 공통점이 있어요 — 
+공간적으로 일관된 채널 모델과 빠른 반복이 필요하다는 점.
 
-통계적 채널 모델로는 RIS나 Digital Twin을 못 다룹니다. 그래서 도구 자체가 바뀌어야 했어요.
+통계적 채널 모델로는 RIS나 Digital Twin을 못 다룹니다. 
+그래서 도구 자체가 바뀌어야 했어요.
+-->
+
+---
+
+# Digital Twin — 왜 지금 중요한가
+
+```mermaid
+graph LR
+  Real[실제 셀<br/>특정 도시/건물]
+  Twin[Digital Twin<br/>가상 복제본]
+  Real <-->|실시간 동기화| Twin
+  Twin --> Sim[What-if 시뮬<br/>안테나/빔/스케줄]
+  Sim -.최적 설정.-> Real
+  style Twin fill:#d4f4dd
+  style Sim fill:#ffe4b5
+```
+
+- 통계 채널 모델 — "평균적으로 어떻다" → 사이트별 최적화 불가
+- Digital Twin — 그 도시, 그 건물의 **결정적 채널**이 필요
+- 결정적 채널 = **Ray Tracing** ← Sionna RT가 등장하는 이유
+
+<!--
+6G에서 모두가 이야기하는 Digital Twin. 
+단순한 시각화가 아니에요.
+
+기지국을 어디에 둘지, 빔을 어디로 쏠지 — 
+실제 환경의 가상 복제본 위에서 먼저 돌려보고 결정하자는 겁니다.
+
+이걸 하려면 "Rayleigh로 평균적으로 어떻다"가 아니라 
+"이 건물 모서리에서 반사되는 경로가 어떻게 생겼다" 같은 결정적, 사이트별 채널이 필요해요.
+
+그래서 ray tracing이 필수가 되고, 
+Sionna RT가 만들어진 거예요. Part 3에서 다시 만납니다.
 -->
 
 ---
@@ -224,7 +262,9 @@ graph LR
 <!--
 NVIDIA가 통신 분야에 들어오면서 만든 세 축. Sionna는 그중 연구자 진입점.
 
-이 셋이 같은 생태계 안에 있어서 — Sionna로 만든 연구 결과가 Aerial 가상 RAN과 Omniverse Digital Twin으로 자연스럽게 이어집니다. 
+이 셋이 같은 생태계 안에 있어서 — 
+Sionna로 만든 연구 결과가 
+Aerial 가상 RAN과 Omniverse Digital Twin으로 자연스럽게 이어집니다. 
 
 학술 도구가 아니라 산업 전략의 일부라는 점이 중요해요.
 -->
@@ -247,9 +287,11 @@ graph TB
 - 540+ 논문 · 20만+ 다운로드 · Apache 2.0
 
 <!--
-한 줄로 — GPU 가속 + 미분 가능 + 오픈소스 + Python. 이 네 단어가 Sionna의 정체성 전부입니다.
+한 줄로 — GPU 가속 + 미분 가능 + 오픈소스 + Python. 
+이 네 단어가 Sionna의 정체성 전부입니다.
 
-Apache 2.0이라 상업 이용도 자유. 540편이 넘는 논문이 이미 인용했고, 다운로드는 20만 회 넘었어요. 
+Apache 2.0이라 상업 이용도 자유. 
+540편이 넘는 논문이 이미 인용했고, 다운로드는 20만 회 넘었어요. 
 학계에선 사실상 차세대 표준으로 자리 잡는 중.
 -->
 
@@ -280,7 +322,8 @@ graph TB
 BER 곡선 한 점 찍으려면 보통 백만 번 채널 realization을 돌려요.
 그리고 각 시도가 서로 독립이라 — 병렬 처리가 너무나 자연스럽죠.
 
-CPU로 며칠 걸리던 시뮬레이션이 GPU에선 몇 분. 이게 Sionna가 GPU 기반으로 설계된 이유입니다.
+CPU로 며칠 걸리던 시뮬레이션이 GPU에선 몇 분. 
+이게 Sionna가 GPU 기반으로 설계된 이유입니다.
 -->
 
 ---
@@ -299,7 +342,11 @@ graph LR
 
 <!--
 Sionna의 모든 블록은 PyTorch의 Module처럼 동작합니다. 
-레고처럼 끼워 맞추고, 마음에 안 들면 본인 알고리즘으로 갈아끼우고, gradient는 전체에 흐르고.
+
+레고처럼 끼워 맞추고, 
+마음에 안 들면 본인 알고리즘으로 갈아끼우고, 
+gradient는 전체에 흐르고.
+
 이 세 원칙 덕분에 "Mapper만 신경망으로 교체" 같은 실험이 코드 몇 줄로 가능해집니다.
 -->
 
@@ -464,9 +511,11 @@ Day 2 후반에서 이 합체를 직접 보여드릴 거예요.
 - 본 강의는 **2.x 기준**
 
 <!--
-한 가지 주의 — 인터넷에 떠도는 Sionna 코드 중 상당수가 TensorFlow 기반입니다. 1.x 시절이라 그래요.
+한 가지 주의 — 인터넷에 떠도는 Sionna 코드 중 상당수가 TensorFlow 기반입니다. 
+1.x 시절이라 그래요.
 
-2025년에 2.0이 나오면서 PyTorch로 전환됐고, 우리는 2.x 기준으로 진행합니다. 옛 튜토리얼 보실 땐 버전 확인하세요.
+2025년에 2.0이 나오면서 PyTorch로 전환됐고, 
+우리는 2.x 기준으로 진행합니다. 옛 튜토리얼 보실 땐 버전 확인하세요.
 -->
 
 ---
@@ -493,10 +542,11 @@ graph LR
   style ST fill:#ffe4b5
 ```
 
-오늘 강의장 화면에 보이는 건 **Streamlit 웹앱**.
+오늘 시연은 보이는 건 **Streamlit 웹앱**
 
 <!--
 강의 환경 한눈에. 코드는 제 노트북에서 짜고, rsync로 ou 서버에 동기화. 
+
 ou는 RTX 3090 달린 Ubuntu 머신이고, 거기서 Docker 컨테이너 안의 Sionna가 돕니다.
 
 결과는 Streamlit 웹앱으로 떠 있고, SSH 터널을 통해 강의장 화면에서 브라우저로 보고 있는 거예요.
@@ -571,7 +621,7 @@ src/는 실제 Sionna 활용 코드. 강의 후 학생들이 들여다보고 가
 
 # 강의 중 워크플로우
 
-```mermaid {scale: 0.9}
+```mermaid {scale: 0.8}
 sequenceDiagram
   participant Dev as 강의자 노트북
   participant Ou as ou (RTX 3090)
@@ -670,9 +720,24 @@ Materials (brick, concrete, glass...) 바꾸면 경로 손실이 어떻게 달�
 -->
 
 ---
+
+# 소스 코드
+
+🔗 **[github.com/tklee-yonsei/sionna-lecture](https://github.com/tklee-yonsei/sionna-lecture/)**
+
+- 슬라이드 · Streamlit 앱 · `src/` 코어 코드 모두 포함
+- `git clone` 후 `make sync` · `make up` · `make port` 세 번이면 같은 화면 재현
+
+<!--
+오늘 본 모든 것 — 슬라이드, Streamlit 페이지, 그리고 src/ 안의 코어 코드까지 위 저장소에 있습니다.
+
+본인 환경에 그대로 clone 해서 띄워보고, 본인 연구 주제로 확장하시면 됩니다.
+-->
+
+---
 layout: outro
 ---
 
-# 잠깐 쉬고, 세션 2
+# 세션 2로 이동
 
 Link-level 시연으로 이어집니다
