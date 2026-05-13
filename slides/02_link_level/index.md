@@ -648,7 +648,7 @@ Rayleigh-flat은 거기에 **랜덤한 곱셈 h가 추가**됩니다. h는 매�
 from sionna.phy.channel import AWGN, FlatFadingChannel
 
 def apply_channel(name, x, no):
-        if name == "awgn":
+    if name == "awgn":
         y = AWGN()(x, no)
         return y, y, no
 
@@ -729,6 +729,8 @@ AWGN은 가파른 폭포 모양, Rayleigh는 완만한 경사. 같은 BER을 위
 
 ## 왜 Rayleigh가 어려운가
 
+🔗 **[Channel_Models](http://localhost:8501/Channel_Models)** · 채널 모델
+
 ```mermaid
 graph LR
   H[h 추첨] --> Q[h 크기 확인]
@@ -761,6 +763,8 @@ graph LR
   style Ray fill:#ffe4b5
   style AW fill:#d4f4dd
 ```
+
+<br>
 
 - AWGN — 텍스트북 baseline. 광케이블에 가까움
 - Rayleigh — 실제 모바일 무선 환경에 가까움
