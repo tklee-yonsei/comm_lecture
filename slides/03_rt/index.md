@@ -729,15 +729,15 @@ layout: cols
 
 ::left::
 
-![Epoch 13](./img/radiounet_test_epoch09.png)
+![Epoch 13](./img/radiounet_test_epoch13.png)
 
 Epoch 13
 
 ::right::
 
-![Epoch 11](./img/radiounet_test_epoch11.png)
+![Epoch 18](./img/radiounet_test_epoch18.png)
 
-Epoch 11
+Epoch 18
 
 ---
 
