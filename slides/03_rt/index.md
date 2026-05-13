@@ -561,6 +561,7 @@ hideInToc: false
 ---
 
 # Part E — Reframing
+[http://localhost:8501/Reframing](http://localhost:8501/Reframing)
 
 <!--
 같은 문제를 딥러닝 이미지 처리로 풀면.
@@ -673,6 +674,72 @@ Ray tracing이 수십 초 걸리는 게 U-Net 추론은 수 ms.
 
 
 ---
+layout: cols
+---
+
+## RadioUNet — 학습 진행
+
+::left::
+
+![Epoch 4](./img/radiounet_test_epoch04.png)
+
+Epoch 4
+
+::right::
+
+![Epoch 7](./img/radiounet_test_epoch07.png)
+
+Epoch 7
+
+<!--
+각 이미지에서:
+- 1열 — 입력 (빌딩 footprint + 빨간 점이 Tx 위치)
+- 2열 — Ground truth: Sionna RT가 만든 정답 coverage map
+- 3열 — RadioUNet의 예측 (수 ms 안에 만든 것)
+- 4열 — Error 맵, 빨간색일수록 오차 큼
+
+학습이 진행되면 — 4열의 빨간색이 옅어지고 MAE가 0.038 → 0.032 정도로 떨어집니다.
+
+이게 강의 메시지의 시각적 증거 — Sionna RT가 만든 데이터로 U-Net이 정말로 coverage map 예측을 학습합니다. 추론 시간은 RT 대비 1000배 빠름.
+-->
+
+---
+layout: cols
+---
+
+## RadioUNet — 학습 진행 2
+
+::left::
+
+![Epoch 9](./img/radiounet_test_epoch09.png)
+
+Epoch 9
+
+::right::
+
+![Epoch 11](./img/radiounet_test_epoch11.png)
+
+Epoch 11
+
+---
+layout: cols
+---
+
+## RadioUNet — 학습 진행 3
+
+::left::
+
+![Epoch 13](./img/radiounet_test_epoch09.png)
+
+Epoch 13
+
+::right::
+
+![Epoch 11](./img/radiounet_test_epoch11.png)
+
+Epoch 11
+
+---
 
 ## RadioMapSeer 데이터셋
 
@@ -703,7 +770,7 @@ RadioUNet 논문이 만든 데이터셋 — RadioMapSeer.
 
 ## 왜 reframe 할 만 한가
 
-```mermaid
+```mermaid {scale: 0.55}
 graph TB
   RT_Cost[Ray Tracing 비용] --> Big[큰 시나리오<br/>실시간 X]
   Big --> Need[빠른 근사<br/>필요]
@@ -717,9 +784,11 @@ graph TB
 ```
 
 <!--
-Ray tracing은 정확한데 — 도시 하나에 수 초~수십 초. 실시간 응용이나 대규모 최적화엔 부담.
+Ray tracing은 정확한데 — 도시 하나에 수 초~수십 초. 
+실시간 응용이나 대규모 최적화엔 부담.
 
-학습된 모델이 ms 단위면 — 실시간 cell site 자동 배치, 5G 네트워크 계획, digital twin 같은 데 바로 쓸 수 있어요.
+학습된 모델이 ms 단위면 — 실시간 cell site 자동 배치, 
+5G 네트워크 계획, digital twin 같은 데 바로 쓸 수 있어요.
 -->
 
 
@@ -727,7 +796,7 @@ Ray tracing은 정확한데 — 도시 하나에 수 초~수십 초. 실시간 �
 
 ## 통신 연구자에게 이 메시지
 
-```mermaid
+```mermaid {scale: 0.8}
 graph TB
   Old[통신 연구<br/>=수식과 신호처리] -.확장.-> New[통신 연구<br/>=이미지·그래프·시퀀스 학습]
   New --> A[CV 도구]
@@ -744,7 +813,9 @@ graph TB
 <!--
 이게 오늘 가져가셨으면 하는 메시지예요.
 
-통신 연구는 더 이상 수식과 신호 처리만의 영역이 아닙니다. **본인 문제를 ML 사람들의 언어로 다시 표현**할 수 있으면, 그 도구들이 전부 다 본인 무기가 돼요.
+통신 연구는 더 이상 수식과 신호 처리만의 영역이 아닙니다. 
+**본인 문제를 ML 사람들의 언어로 다시 표현**할 수 있으면, 
+그 도구들이 전부 다 본인 무기가 돼요.
 -->
 
 
@@ -752,7 +823,7 @@ graph TB
 
 ## RadioUNet 외 다른 예시
 
-```mermaid
+```mermaid {scale: 0.9}
 mindmap
   root((통신 × ML))
     Coverage Map
@@ -774,12 +845,17 @@ mindmap
 - **공통점** — 통신 도메인 문제를 ML 도메인 problem setup으로 reframe
 
 <!--
-이런 흐름이 한두 개가 아니에요. 통신의 다양한 문제들이 — image-to-image, sequence compression, recommendation, bandit — 같은 익숙한 ML problem setup으로 변환되고 있어요.
+이런 흐름이 한두 개가 아니에요. 
+통신의 다양한 문제들이 — image-to-image, sequence compression, 
+recommendation, bandit — 같은 익숙한 ML problem setup으로 변환되고 있어요.
 
 본인 연구 주제도 그렇게 reframe 할 수 있는지 한 번 생각해 볼 만 합니다.
 -->
 
 
+---
+layout: section
+hideInToc: false
 ---
 
 # 마무리
@@ -813,29 +889,7 @@ Sionna 내장 뷰어가 라이브 데모엔 좋은데 — 발표 자료나 논�
 
 ---
 
-## 다음 — 세션 4 (Day 2)
-
-```mermaid
-graph LR
-  Now[지금<br/>Sionna 내장 뷰어] --> Next[세션 4<br/>Blender Gallery]
-  Next --> B1[같은 scene<br/>발표 품질]
-  Next --> B2[Ray Path<br/>3D 곡선 애니]
-  Next --> B3[재료 텍스처 살림]
-  style Next fill:#ffe4b5
-```
-
-🔗 **[/Blender_Gallery](http://localhost:8501/Blender_Gallery)**
-
-<!--
-내일 오전 — 같은 시뮬레이션 결과를 Blender로 가져가서 학회 발표 수준의 시각화 만듭니다.
-
-Sionna RT가 만든 path 데이터를 Blender의 곡선과 애니메이션으로 매핑. 다른 연구실 발표와 차원이 다른 시각적 인상을 줄 수 있어요.
--->
-
-
----
-
-## 오늘 Day 1 정리
+# 오늘 Day 1 정리
 
 ```mermaid
 graph LR
@@ -859,6 +913,5 @@ Day 1이 끝났어요. 통신 시뮬레이션 = 코드 / GPU / Python / **이미
 layout: outro
 ---
 
-# Day 1 끝, 잠시 쉬어갑니다
+# Day 1 끝, 감사합니다.
 
-내일 — Blender 시각화와 AI 통합 사례
