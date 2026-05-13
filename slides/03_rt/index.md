@@ -219,13 +219,14 @@ hideInToc: false
 
 🔗 **[http://localhost:8501/Ray_Tracing](http://localhost:8501/Ray_Tracing)**
 
-- 사이드바: Scene · Frequency · Tx/Rx · Solver
-- 메인: 4개 탭 — **3D Paths / Coverage Map / CIR / Animation**
+- 컨트롤 : Scene · Frequency · Tx/Rx · Solver
+- 메인 : 4개 탭 — **3D Paths / Coverage Map / CIR / Animation**
 
 <!--
 페이지로 가서 — 기본값 그대로. simple_street_canyon, 3.5 GHz, Tx 1개, Rx 1개.
 
-메인 화면에 3D 도시가 있고, 그 위에 path가 그려져 있어요. Tx에서 Rx까지 가는 여러 갈래 길.
+메인 화면에 3D 도시가 있고, 그 위에 path가 그려져 있어요. 
+Tx에서 Rx까지 가는 여러 갈래 길.
 -->
 
 
@@ -242,13 +243,14 @@ graph LR
   style Trace fill:#ffe4b5
 ```
 
-- 사이드바 슬라이더로 위치 변경 → 자동으로 재계산
+- 컨트롤 슬라이더로 위치 변경 → 자동으로 재계산
 - `@st.cache_data` 데코레이터로 캐시 — 같은 입력은 한 번만 계산
 
 <!--
 슬라이더로 Tx/Rx 위치를 움직이면 자동으로 ray tracing이 다시 실행됩니다.
 
-같은 위치/주파수면 캐시에서 즉시 결과를 가져오니까 — UI는 빠르게 반응하면서도 무거운 계산은 한 번만.
+같은 위치/주파수면 캐시에서 즉시 결과를 가져오니까 — 
+UI는 빠르게 반응하면서도 무거운 계산은 한 번만.
 -->
 
 
@@ -269,9 +271,12 @@ graph LR
 - 실제 셀룰러 네트워크처럼 multi-BS 환경 흉내
 
 <!--
-Add 버튼을 눌러서 Tx 2개로 늘려봅니다. 각 Tx에서 Rx까지 다른 색깔로 path가 그려져요.
+Add 버튼을 눌러서 Tx 2개로 늘려봅니다. 
+각 Tx에서 Rx까지 다른 색깔로 path가 그려져요.
 
-이런 multi-link 시나리오를 5G 연구에서는 **interference**나 **cell association** 문제로 다뤄요. 이게 실제 환경에 가까운 시뮬레이션.
+이런 multi-link 시나리오를 
+5G 연구에서는 **interference**나 **cell association** 문제로 다뤄요. 
+이게 실제 환경에 가까운 시뮬레이션.
 -->
 
 
@@ -294,7 +299,8 @@ graph LR
 <!--
 주파수 슬라이더를 28 GHz로 올리면 — path 개수가 줄어드는 게 보입니다.
 
-고주파일수록 빛처럼 행동해서 빌딩 모서리를 못 돌아요. 이게 mmWave/6G에서 **빔포밍**과 **빔 추적**이 필수가 되는 이유.
+고주파일수록 빛처럼 행동해서 빌딩 모서리를 못 돌아요. 
+이게 mmWave/6G에서 **빔포밍**과 **빔 추적**이 필수가 되는 이유.
 -->
 
 

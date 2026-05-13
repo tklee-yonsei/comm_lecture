@@ -680,10 +680,10 @@ Docker, CUDA 드라이버, conda 다 몰라도 됩니다. make 세 번이면 끝
 
 🔗 **[http://localhost:8501/Link_Level](http://localhost:8501/Link_Level)**
 
-- 사이드바에서 변조·채널·Eb/N0를 바꾸면 **실시간으로** constellation과 BER 곡선이 갱신
+- 변조·채널·Eb/N0를 바꾸면 **실시간으로** constellation과 BER 곡선이 갱신
 
 <!--
-세션 2에서 사용할 페이지. 사이드바에서 modulation, channel, Eb/N0를 슬라이더로 바꾸면 — 
+세션 2에서 사용할 페이지. modulation, channel, Eb/N0를 슬라이더로 바꾸면 — 
 오른쪽 constellation과 BER 곡선이 실시간으로 갱신됩니다.
 
 변조 방식별, 채널별 차이를 눈으로 비교할 수 있어요. 자세한 건 다음 세션에서.
