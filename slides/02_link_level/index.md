@@ -37,45 +37,24 @@ layout: table-of-contents
 hideInToc: true
 ---
 
+<!--
+Part A에서 코드를 한 줄씩 보고, B와 C는 그 코드의 파라미터를 바꿔가며 결과를 비교합니다.
+마지막 D에서 — 통신 이론 말고 Python 시스템 관점에서 Sionna를 어떻게 다루는지.
+-->
 
 ---
 
 ## 강의의 한 줄
 
 > 통신 시스템 한 chain이
-> **코드 18줄**.
+> **코드 18줄**
 
 <!--
-통신 수업에서 BER 곡선 한 점 찍으려면 변조, 채널, demap, BER 계산을 다 손으로 짜야 했을 거예요.
+통신 수업에서 BER 곡선 한 점 찍으려면 
+변조, 채널, demap, BER 계산을 다 손으로 짜야 했을 거예요.
 
 Sionna에서는 그게 함수 한 개, 본체 18줄짜리 코드가 됩니다.
 오늘 그 18줄을 한 줄씩 뜯어보고, 슬라이더로 결과가 어떻게 바뀌는지 직접 확인합니다.
--->
-
-
----
-
-## 60분 흐름
-
-```mermaid
-graph LR
-  Intro[인트로<br/>3분]
-  A[Part A<br/>4-블록 chain<br/>22분]
-  B[Part B<br/>변조 비교<br/>15분]
-  C[Part C<br/>채널 비교<br/>12분]
-  D[Part D<br/>Python 관점<br/>5분]
-  Out[마무리<br/>3분]
-  Intro --> A --> B --> C --> D --> Out
-```
-
-- A — chain 한 사이클을 코드로 (Sionna API 학습)
-- B — 슬라이더로 변조 바꿔가며 결과 비교
-- C — 채널 토글로 AWGN ↔ Rayleigh 비교
-- D — Python 개발자 관점에서 본 Sionna
-
-<!--
-Part A에서 코드를 한 줄씩 보고, B와 C는 그 코드의 파라미터를 바꿔가며 결과를 비교합니다.
-마지막 D에서 — 통신 이론 말고 Python 시스템 관점에서 Sionna를 어떻게 다루는지.
 -->
 
 
@@ -106,10 +85,11 @@ graph LR
   style Dem fill:#d4e4f4
 ```
 
-→ Sionna PHY의 모든 link-level chain은 이 골격.
+→ Sionna PHY의 모든 link-level chain은 이 골격
 
 <!--
-이게 통신 시스템의 가장 추상적인 한 사이클. 비트가 들어가서 비트가 나오는 것 — 그 사이에 변조, 채널, 복조가 있을 뿐.
+이게 통신 시스템의 가장 추상적인 한 사이클. 
+비트가 들어가서 비트가 나오는 것 — 그 사이에 변조, 채널, 복조가 있을 뿐.
 
 5G도 결국 이 골격을 정교화한 거예요. 우리는 가장 단순한 형태부터 시작합니다.
 -->
@@ -135,10 +115,13 @@ graph LR
 - **Demapper** — 받은 점이 어느 비트일 확률을 LLR로 출력
 - **Hard decision** — LLR 부호로 0/1 결정
 
+[http://localhost:8501/Step_by_Step](http://localhost:8501/Step_by_Step)
+
 <!--
 추상적으로 보면 — 0과 1의 비트열을 어떻게든 안전하게 보내는 게 목표.
 
-그 사이에 복잡한 채널이 있으니까, 비트를 점으로 그리고 (mapping), 받은 점에서 거꾸로 비트를 추정 (demapping).
+그 사이에 복잡한 채널이 있으니까, 비트를 점으로 그리고 (mapping), 
+받은 점에서 거꾸로 비트를 추정 (demapping).
 -->
 
 
@@ -182,6 +165,8 @@ graph LR
 - $N_0$ — noise power spectral density (잡음 강도)
 - $E_b/N_0$ — **비트당 SNR**, 통신의 표준 단위
 - dB 단위로 표현 — 0 dB = 같음, 10 dB = 신호가 10배 셈
+
+[http://localhost:8501/Step_by_Step](http://localhost:8501/Step_by_Step)
 
 <!--
 통신 시뮬레이션 어디서나 보는 단위. 그냥 SNR이 아니라 **비트당** SNR이에요.
