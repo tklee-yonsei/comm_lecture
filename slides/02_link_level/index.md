@@ -806,9 +806,11 @@ graph LR
 → **PyTorch 써본 사람한텐 익숙한 패턴**
 
 <!--
-Sionna를 따로 떼어놓고 보면 새 도구 같지만, 실제로는 PyTorch 위에 올린 도메인 특화 라이브러리예요.
+Sionna를 따로 떼어놓고 보면 새 도구 같지만, 
+실제로는 PyTorch 위에 올린 도메인 특화 라이브러리예요.
 
-torchvision, torchaudio 같은 위치에 있다고 보시면 됩니다. nn.Module 패턴, 텐서 in/out, 그게 전부.
+torchvision, torchaudio 같은 위치에 있다고 보시면 됩니다. 
+nn.Module 패턴, 텐서 in/out, 그게 전부.
 -->
 
 
@@ -839,13 +841,16 @@ graph LR
   style C fill:#d4e4f4
 ```
 
+<br>
+
 - `BinarySource()`, `Mapper(...)`, `AWGN()`, `Demapper(...)` 다 똑같음
 - **stateful + callable** — PyTorch 모듈의 표준 패턴
 
 <!--
 통신 블록을 함수처럼 호출하는 게 어색해 보일 수 있는데, PyTorch의 표준 패턴이에요.
 
-무거운 setup은 `__init__`에서 한 번, 가벼운 연산은 `__call__`에서 반복. transformer 모델 만들 때랑 같은 구조.
+무거운 setup은 `__init__`에서 한 번, 가벼운 연산은 `__call__`에서 반복. 
+transformer 모델 만들 때랑 같은 구조.
 -->
 
 
@@ -867,7 +872,8 @@ ber  = compute_ber(bits, bhat)    # scalar
 <!--
 통신 chain의 디버깅 = PyTorch 모델 디버깅과 똑같아요. `print(x.shape)` 가 답.
 
-비트 200개 → 심볼 100개 (QPSK는 2:1), 심볼 100개 → LLR 200개 (각 비트당). 이 비율이 안 맞으면 그 자리가 버그.
+비트 200개 → 심볼 100개 (QPSK는 2:1), 심볼 100개 → LLR 200개 (각 비트당). 
+이 비율이 안 맞으면 그 자리가 버그.
 -->
 
 
@@ -897,8 +903,10 @@ bits = source([1000, 200])   # (1000, 200)
 <!--
 PyTorch 관례 — 첫 차원이 항상 batch. Sionna도 똑같음.
 
-1개 시뮬레이션 짠 다음 batch만 1000으로 키우면 — 1000개를 동시에 GPU에서 돌립니다. 코드 수정 한 곳.
-우리 `simulate_link` 도 batch=1이지만, 더 큰 sweep 돌릴 땐 batch만 키워서 처리량을 올릴 수 있어요.
+1개 시뮬레이션 짠 다음 batch만 1000으로 키우면 — 1000개를 동시에 GPU에서 돌립니다. 
+코드 수정 한 곳.
+우리 `simulate_link` 도 batch=1이지만, 
+더 큰 sweep 돌릴 땐 batch만 키워서 처리량을 올릴 수 있어요.
 -->
 
 
@@ -922,9 +930,12 @@ graph TB
 - `ber.py` — sweep 같은 분석 헬퍼
 
 <!--
-일반적인 Python 프로젝트 구조 그대로. 외부 라이브러리 (Sionna) 를 우리 도메인 인터페이스로 한 번 감싸는 거.
+일반적인 Python 프로젝트 구조 그대로. 
+외부 라이브러리 (Sionna) 를 우리 도메인 인터페이스로 한 번 감싸는 거.
 
-`apply_channel(name, x, no)` 같은 우리 함수가 — `if name == "awgn":` 으로 분기해서 Sionna 클래스를 호출. **adapter 패턴**이에요.
+`apply_channel(name, x, no)` 같은 우리 함수가 
+— `if name == "awgn":` 으로 분기해서 Sionna 클래스를 호출. 
+**adapter 패턴**이에요.
 -->
 
 
@@ -959,11 +970,16 @@ graph TB
 - **simulate_awgn** — 옛 호출 호환용 shortcut
 
 <!--
-익숙한 Python 패턴들이에요. **Dispatcher** (인자에 따라 분기), **Facade** (복잡한 내부를 단순 API로 가림), **Frozen dataclass** (불변 결과). 모두 통신과 무관한 시스템 설계 패턴입니다.
+익숙한 Python 패턴들이에요. 
+**Dispatcher** (인자에 따라 분기), **Facade** (복잡한 내부를 단순 API로 가림), **Frozen dataclass** (불변 결과). 
 
-_run_ldpc 점선 부분은 오늘 강의 범위 밖이지만 코드에는 들어있어요. 이렇게 분기로 깔끔하게 추가할 수 있는 게 dispatcher 패턴의 장점.
+모두 통신과 무관한 시스템 설계 패턴입니다.
 
-LinkResult 가 frozen인 이유 — 시뮬레이션 결과는 일단 만들어지면 안 바뀌어야 함. 캐싱이나 비교를 안전하게 하기 위해.
+_run_ldpc 점선 부분은 오늘 강의 범위 밖이지만 코드에는 들어있어요. 
+이렇게 분기로 깔끔하게 추가할 수 있는 게 dispatcher 패턴의 장점.
+
+LinkResult 가 frozen인 이유 — 시뮬레이션 결과는 일단 만들어지면 안 바뀌어야 함. 
+캐싱이나 비교를 안전하게 하기 위해.
 -->
 
 
@@ -989,7 +1005,8 @@ def apply_channel(name, x, no):
 <!--
 본인 연구에 새 채널 모델이 필요하면 — 함수 하나 추가하고 분기에 한 줄. 그게 전부.
 
-통신 이론 깊이 아는 것보다, 이렇게 모듈을 깔끔하게 끼워 맞추는 능력이 실제 연구 코드에서 더 중요해요.
+통신 이론 깊이 아는 것보다, 
+이렇게 모듈을 깔끔하게 끼워 맞추는 능력이 실제 연구 코드에서 더 중요해요.
 -->
 
 
@@ -1011,7 +1028,9 @@ graph LR
 <!--
 이게 오늘 가져가셔야 할 핵심 메시지 중 하나예요.
 
-Sionna는 통신 도구가 아니라 PyTorch 라이브러리이고, Python으로 시스템을 다뤄본 사람한테는 진입장벽이 거의 없어요. **통신 이론은 점진적으로 채우면 됩니다.**
+Sionna는 통신 도구가 아니라 PyTorch 라이브러리이고, 
+Python으로 시스템을 다뤄본 사람한테는 진입장벽이 거의 없어요. 
+**통신 이론은 점진적으로 채우면 됩니다.**
 -->
 
 
@@ -1071,31 +1090,7 @@ Sionna 공식 Beginners 튜토리얼:
 
 
 ---
-
-## 다음 — 세션 3
-
-```mermaid
-graph LR
-  Now[지금<br/>코드 → 결과] --> Next[세션 3<br/>결과를 잘 보여주기]
-  Next --> V1[Eye Diagram]
-  Next --> V2[Channel Frequency Response]
-  Next --> V3[Publication 스타일]
-  style Next fill:#ffe4b5
-```
-
-🔗 **[/Visualization](http://localhost:8501/Visualization)** 로 이동.
-
-<!--
-세션 2에선 **어떻게 시뮬레이션을 돌리는가**에 집중했어요.
-
-세션 3에선 같은 결과를 **어떻게 보여줄 것인가** — Eye diagram, 채널 주파수 응답, 그리고 본인 논문/발표에 그대로 가져다 쓸 수 있는 그림 패턴들.
--->
-
-
----
 layout: outro
 ---
 
-# 잠깐 쉬고, 세션 3
-
-결과 시각화로 이어집니다
+# 세션 3로 이동
