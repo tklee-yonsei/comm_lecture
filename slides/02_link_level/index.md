@@ -25,6 +25,8 @@ mdc: true
 
 # 세션 2. Link-level 시뮬레이션 시연
 
+[http://100.116.107.68:8501/](http://100.116.107.68:8501/)
+
 <!--
 세션 1에서 "GPU + Python + 미분가능"이라 말한 걸 코드로 보여주는 시간.
 
@@ -256,6 +258,50 @@ QPSK는 2비트, 16QAM은 4비트, 64QAM은 6비트. 이 숫자가 이 함수 �
 
 ---
 
+## 잠깐 — 이 호출 문법
+
+```python
+source = BinarySource()                            # ← 인스턴스
+bits   = source([1, num_symbols * num_bits_per_symbol])  # ← 그 인스턴스를 함수처럼
+```
+
+<br>
+
+```mermaid
+graph LR
+  A["BinarySource()"] -->|클래스 인스턴스 생성| Inst[source]
+  Inst -->|"(shape)"| Call["__call__"]
+  Call --> Out[비트 텐서]
+  style A fill:#d4e4f4
+  style Inst fill:#d4f4dd
+  style Call fill:#ffe4b5
+```
+
+<br>
+
+- `BinarySource()` — 클래스의 **인스턴스 생성** (`nn.Module` 과 동일)
+- `(...)` — 인스턴스를 함수처럼 호출 → 내부적으로 `__call__`
+- 인자 `[1, N]` — 개수가 아니라 **출력 텐서의 shape**
+  - 1번째 차원 = batch · 2번째 = 실제 비트 수
+
+<!--
+이 한 줄에 Python 관례 두 개가 한꺼번에 들어 있어요. 
+처음 보면 어색할 수 있는 부분이라 짚고 갑니다.
+
+첫째 — **인스턴스를 함수처럼 호출**. `source = BinarySource()` 로 인스턴스를 만들고, 그 인스턴스를 `source(...)` 로 호출. 클래스에 `__call__` 메서드가 있으면 가능한 패턴이고, PyTorch `nn.Module`이 정확히 이 방식이에요.
+
+왜 이렇게? — 무거운 setup은 `__init__`에서 한 번, 가벼운 연산은 `__call__`에서 반복. Mapper나 Demapper도 똑같이 동작합니다.
+
+둘째 — **인자가 개수가 아니라 shape**. `source(100)` 이 아니라 `source([1, 100])`. NumPy의 `np.zeros((1, 100))` 처럼 출력 텐서의 모양을 직접 명시하는 거예요. 
+첫 차원이 batch라서 1을 끼워둔 거고, 둘째 차원이 우리가 만들 비트의 실제 개수.
+
+Part D에서 이 패턴들을 한 번 더 정리합니다 — 
+Sionna가 결국 PyTorch 라이브러리라는 맥락에서.
+-->
+
+
+---
+
 ## simulate_link — 본체 (3/3)
 
 ```python
@@ -296,7 +342,7 @@ graph TB
   style L7 fill:#ffe4b5
 ```
 
-→ 통신 chain이 PyTorch 모듈 7번 호출하면 끝.
+→ 통신 chain이 PyTorch 모듈 7번 호출하면 끝
 
 <!--
 18줄이라고 했지만 실제 핵심 호출은 7번. 이걸로 통신 시스템 한 사이클이 완성됩니다.
@@ -323,10 +369,14 @@ graph TB
 
 
 ---
+layout: cols
+---
 
 ## Constellation 보는 법
 
-```mermaid
+::left::
+
+```mermaid {scale: 0.85}
 graph LR
   TX[ideal<br/>빨간 X 표시] -.이상적 위치.-> Plot[I-Q 평면]
   RX[rx 샘플<br/>파란 점들] -.노이즈 영향.-> Plot
@@ -334,10 +384,18 @@ graph LR
   style RX fill:#d4e4f4
 ```
 
+<br>
+
 - **빨간 X** — Mapper가 보낸 이상적 점 (constellation point)
 - **파란 점들** — 채널 통과 후 받은 심볼들
-- 파란 구름이 빨간 X 주변에 모여있으면 노이즈가 작음
+- 구름이 X 주변에 모이면 노이즈 작음
 - 구름이 다른 영역까지 침범하면 에러 발생
+
+::right::
+
+![](./img/constellation.png)
+
+<div class="text-xs text-gray-500 mt-1 text-center">QPSK · AWGN · 8 dB</div>
 
 <!--
 Constellation 그림에서 빨간 X는 "보낸 점", 파란 구름은 "받은 점". 구름이 빨간 X 주변에 머무를수록 깨끗한 채널.
