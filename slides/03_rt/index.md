@@ -72,12 +72,11 @@ hideInToc: false
 무엇이 들어가야 ray tracing이 시작되나.
 -->
 
-
 ---
 
 ## Ray tracer가 필요한 것
 
-```mermaid
+```mermaid {scale: 0.8}
 graph LR
   Scene[3D Scene<br/>건물·도로·도시] --> RT[Sionna RT]
   Mat[재료 속성<br/>벽돌·콘크리트·유리] --> RT
@@ -90,7 +89,8 @@ graph LR
 ```
 
 <!--
-Ray tracer는 영화 그래픽 엔진과 거의 같은 도구. 다른 점은 — 빛 대신 전파를 추적하고, 색 대신 재료의 전기적 속성이 중요.
+Ray tracer는 영화 그래픽 엔진과 거의 같은 도구. 
+다른 점은 — 빛 대신 전파를 추적하고, 색 대신 재료의 전기적 속성이 중요.
 
 입력만 다섯 가지. 출력으로 우리가 통신 분석에 쓸 모든 게 나옵니다.
 -->
@@ -109,22 +109,25 @@ graph LR
   style DrJit fill:#ffe4b5
 ```
 
+<br>
+
 - **Mitsuba 3** — Wenzel Jakob의 물리 기반 렌더러
 - **Dr.Jit** — Mitsuba의 차분 가능 JIT 백엔드
 - Sionna RT는 이 위에 **전파 물리**를 얹은 것
 
 <!--
-Sionna RT가 처음부터 ray tracer를 만든 게 아니에요. Mitsuba 3라는 검증된 그래픽 엔진 위에 전파 모델만 얹었어요.
+Sionna RT가 처음부터 ray tracer를 만든 게 아니에요. 
+Mitsuba 3라는 검증된 그래픽 엔진 위에 전파 모델만 얹었어요.
 
-그래서 ray tracing 자체의 정확도/속도는 그래픽 분야의 표준 수준이고, Sionna는 거기에 "유리/콘크리트 재료에서 전파가 어떻게 반사되나" 같은 통신 물리를 추가합니다.
+그래서 ray tracing 자체의 정확도/속도는 그래픽 분야의 표준 수준이고, 
+Sionna는 거기에 "유리/콘크리트 재료에서 전파가 어떻게 반사되나" 같은 통신 물리를 추가합니다.
 -->
-
 
 ---
 
 ## Scene 의 구성 요소
 
-```mermaid
+```mermaid {scale: 0.7}
 graph TB
   Sc[Scene]
   Sc --> Geo[Geometry<br/>건물·도로 메시]
@@ -141,11 +144,12 @@ graph TB
 - **Material Library** — 재질별 전파 속성 ($\epsilon_r$, $\sigma$)
 
 <!--
-Scene 안에는 메시 (모양) 와 재료 (라벨) 가 들어있고, 라이브러리에 라벨별 전기적 속성이 정의돼 있어요.
+Scene 안에는 메시 (모양) 와 재료 (라벨) 가 들어있고, 
+라이브러리에 라벨별 전기적 속성이 정의돼 있어요.
 
-Sionna 표준 라이브러리에 ITU-R 권고안 기반 재료가 미리 등록돼 있어서, scene을 만들 때 라벨만 잘 붙여두면 됩니다.
+Sionna 표준 라이브러리에 ITU-R 권고안 기반 재료가 미리 등록돼 있어서, 
+scene을 만들 때 라벨만 잘 붙여두면 됩니다.
 -->
-
 
 ---
 
@@ -163,17 +167,18 @@ $$\epsilon = \epsilon_r - j \frac{\sigma}{2\pi f \epsilon_0}$$
 | wood | 1.99 | 0.0047 ($f^{1.0718}$) |
 
 <!--
-통신 비전공자한테 익숙하지 않은 수식이지만 — 본질은 단순합니다. **재료마다 전파를 다르게 반사/투과한다는 사실을 모델링한 것.**
+통신 비전공자한테 익숙하지 않은 수식이지만 — 본질은 단순합니다. 
+**재료마다 전파를 다르게 반사/투과한다는 사실을 모델링한 것.**
 
-콘크리트는 거의 막고, 유리는 반쯤 통과시키고. 이 차이가 도시 채널에서 path가 어떻게 형성되는지 결정해요.
+콘크리트는 거의 막고, 유리는 반쯤 통과시키고. 
+이 차이가 도시 채널에서 path가 어떻게 형성되는지 결정해요.
 -->
-
 
 ---
 
 ## Bundled scene — 미리 만들어져 있음
 
-```mermaid
+```mermaid {scale: 0.6}
 graph LR
   Sionna[Sionna RT]
   Sionna --> S1[simple_street_canyon<br/>도시 골목]
@@ -188,11 +193,13 @@ graph LR
 - 우리 페이지의 기본 scene = **`simple_street_canyon`**
 
 <!--
-Sionna에 5개 정도의 표준 scene이 번들돼 있어요. 우리 페이지의 기본값은 골목길 scene 하나.
+Sionna에 5개 정도의 표준 scene이 번들돼 있어요. 
+우리 페이지의 기본값은 골목길 scene 하나.
 
-본인 도시를 직접 만들려면 — Blender나 OpenStreetMap에서 메시 만들고 재료 라벨 붙여서 import. 그건 별도 작업.
+본인 도시를 직접 만들려면 — 
+Blender나 OpenStreetMap에서 메시 만들고 재료 라벨 붙여서 import. 
+그건 별도 작업.
 -->
-
 
 ---
 layout: section
