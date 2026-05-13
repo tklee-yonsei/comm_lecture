@@ -581,10 +581,13 @@ graph LR
 
 → 이것은 **이미지** 아닌가?
 
+![](./img/cmap.png)
+
 <!--
 잠깐만 — 우리가 방금 만든 coverage map, 이거 사실상 2D 이미지에요.
 
-가로축, 세로축이 공간 좌표, 각 픽셀의 값이 RSS. **이미지 처리 도구가 다룰 수 있는 데이터.**
+가로축, 세로축이 공간 좌표, 각 픽셀의 값이 RSS. 
+**이미지 처리 도구가 다룰 수 있는 데이터.**
 -->
 
 
@@ -601,8 +604,12 @@ graph LR
 
 → 건물도 **위에서 본 이미지**
 
+![](./img/3d_path_2.png)
+
 <!--
-그리고 입력 — 도시 환경. 이것도 위에서 내려다보면 2D 이미지로 표현할 수 있어요. 빌딩 footprint를 회색조 이미지로.
+그리고 입력 — 도시 환경. 
+이것도 위에서 내려다보면 2D 이미지로 표현할 수 있어요. 
+빌딩 footprint를 회색조 이미지로.
 
 Tx 위치는 그 이미지 위의 점 하나.
 -->
@@ -626,7 +633,8 @@ graph LR
 <!--
 자, 그러면 — 입력도 이미지, 출력도 이미지. 같은 해상도, 같은 좌표계.
 
-컴퓨터 비전 사람들이 가장 잘 푸는 문제 setup이에요. **image-to-image translation**.
+컴퓨터 비전 사람들이 가장 잘 푸는 문제 setup이에요. 
+**image-to-image translation**.
 -->
 
 
@@ -648,14 +656,19 @@ graph TB
   style D2 fill:#76b900,color:#fff
 ```
 
+<br>
+
 - 동일한 입력 → 동일한 출력
 - 다른 메커니즘 — 물리 vs 학습
 - **속도 차이: 1000× 이상**
 
 <!--
-이걸 실제로 한 논문이 **RadioUNet** (Levie et al. 2020). 의료 영상에 쓰던 U-Net을 그대로 가져와서 — 입력에 빌딩 맵 + Tx 위치, 출력에 coverage map.
+이걸 실제로 한 논문이 **RadioUNet** (Levie et al. 2020). 
+의료 영상에 쓰던 U-Net을 그대로 가져와서 — 입력에 빌딩 맵 + Tx 위치, 
+출력에 coverage map.
 
-Ray tracing이 수십 초 걸리는 게 U-Net 추론은 수 ms. **천 배 빠른 coverage 추정.**
+Ray tracing이 수십 초 걸리는 게 U-Net 추론은 수 ms. 
+**천 배 빠른 coverage 추정.**
 -->
 
 
@@ -677,9 +690,12 @@ graph LR
 - **Sionna가 곧 데이터셋 제작 도구**
 
 <!--
-RadioUNet 논문이 만든 데이터셋 — RadioMapSeer. 56,000장의 supervised pair.
+RadioUNet 논문이 만든 데이터셋 — RadioMapSeer. 
+56,000장의 supervised pair.
 
-여기서 중요한 게 — **label을 만든 게 Sionna RT 류의 시뮬레이터**예요. 시뮬레이터가 학습 데이터를 생성하고, 학습된 모델이 시뮬레이터를 대체. 이게 **physics-based ML**의 표준 패턴.
+여기서 중요한 게 — **label을 만든 게 Sionna RT 류의 시뮬레이터**예요. 
+시뮬레이터가 학습 데이터를 생성하고, 학습된 모델이 시뮬레이터를 대체. 
+이게 **physics-based ML**의 표준 패턴.
 -->
 
 
